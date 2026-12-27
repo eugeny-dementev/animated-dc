@@ -32,7 +32,7 @@ for (const story of stories) {
     assert.equal(byId.get(id).story, story)
   }
   if (story.order) {
-    assert.deepEqual(story.order.slice().sort(), ids.slice().sort(), 'Invalid release order for ' + story.name)
+    assert.deepEqual(story.order.slice().sort(), ids.slice().sort(), 'Invalid viewing order for ' + story.name)
   }
   for (const { from, to, label } of story.links) {
     assert(ru[label], 'Missing Russian branch name for ' + label)
@@ -53,5 +53,14 @@ const main = byId.get(35).story
 assert.equal(main.order.at(-1), 80)
 assert(main.links.some(edge => edge.from === 35 && edge.to === 37))
 assert(main.links.some(edge => edge.from === 68 && edge.to === 71))
+const tomorrow = byId.get(81).story
+assert.deepEqual(Array.from(tomorrow.order), [126, 127, 128, 81, 84, 85, 86, 90, 92, 95, 129, 130, 99, 100, 101])
+const shorts = movies.filter(m => m.short)
+assert.equal(shorts.length, 5)
+for (const [id, target] of [[126, 81], [127, 101], [128, 90], [129, 99], [130, 101]]) {
+  const movie = byId.get(id)
+  assert(movie.short && !movie.upcoming && viewingNotes[id], movie.title)
+  assert(tomorrow.links.some(edge => edge.from === id && edge.to === target), movie.title)
+}
 assert.equal(byId.get(24).story.links.length, 0)
 console.log(movies.length, 'movies checked across', stories.length, 'collections')

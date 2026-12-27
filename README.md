@@ -31,6 +31,7 @@ Only the search dialog uses VisualViewport measurements to stay above the keyboa
 
 - Select **RU** for Russian or **EN** for English. The browser saves this choice in local storage.
 - Select the collection name to change the map. Follow the arrows from top to bottom.
+- Choose **Library → Filters → Format → Short films** to see all five shorts. On the map, the same filter highlights matches.
 - Drag to pan. Scroll or pinch to zoom. Select the frame icon to see the whole map.
 - Select a movie for related titles. Press `/` to search in English or Russian across all collections.
 - Select a check mark to toggle watched status. Select the watched counter in the navigation bar to see all watched movies.
@@ -39,9 +40,14 @@ Both languages share the same watched IDs in IndexedDB. Use the same browser pro
 
 ## Catalog
 
-The December 2026 snapshot covers DC animated movie releases from 1990 onward. The first entry is *Batman: Mask of the Phantasm* (1993). The catalog includes theatrical films, home releases, television movies, crossovers, and separately released feature cuts. It excludes TV seasons, individual episodes, shorts and alternate editions of the same movie.
+The December 2026 snapshot covers DC animated movie releases from 1990 onward. The first entry is *Batman: Mask of the Phantasm* (1993). The catalog includes theatrical films, home releases, television movies, crossovers, separately released feature cuts and selected DC Showcase shorts. It excludes TV series, individual episodes and duplicate editions.
 
-The [film list](https://en.wikipedia.org/wiki/List_of_films_based_on_DC_Comics_publications#Animated_films) and DC’s [Batman](https://www.dc.com/blog/2025-09-29/how-to-watch-batman-s-animated-movies-in-order) and [Superman](https://www.dc.com/blog/2025/06/18/how-to-watch-superman-s-animated-movies-in-order) guides informed the catalog. Arrows are suggested paths through related stories. Numbers follow release order within each series. The [Flashpoint timeline](https://www.dc.com/blog/2020/05/29/age-of-apokolips-binging-d-cs-animated-movie-universe) also includes the feature cut of *Constantine: City of Demons*.
+The [film list](https://en.wikipedia.org/wiki/List_of_films_based_on_DC_Comics_publications#Animated_films) and DC’s [Batman](https://www.dc.com/blog/2025-09-29/how-to-watch-batman-s-animated-movies-in-order) and [Superman](https://www.dc.com/blog/2025/06/18/how-to-watch-superman-s-animated-movies-in-order) guides informed the catalog. Arrows connect related stories. Numbers suggest a viewing order within each collection. The [Flashpoint timeline](https://www.dc.com/blog/2020/05/29/age-of-apokolips-binging-d-cs-animated-movie-universe) also includes the feature cut of *Constantine: City of Demons*.
+
+The Tomorrowverse map starts with [Constantine’s epilogue to *Apokolips War*](https://www.dc.com/blog/2022/05/03/dc-showcase-takes-us-to-some-of-the-wilder-corners-of-the-dc-universe). You can also start with *Superman: Man of Tomorrow*.
+*The Losers*, *Adam Strange*, *Blue Beetle* and *Kamandi: The Last Boy on Earth!* introduce characters from different worlds. The orange arrows show where those characters appear. [The Losers and Kamandi return in the final part of the Crisis trilogy](https://www.dc.com/blog/2024/07/31/crisis-on-infinite-earths-part-three-is-a-celebration-of-dc-s-animated-legacy). Watch the trilogy from Part One.
+
+These four shorts are optional. Each short has its own watched status. The atlas counts each film once, even when distributors bundle several shorts together.
 
 [KnightsEnd](https://dcanimated.com/batman-knightfall/) and [Dynamic Duo](https://marketingpartnerships.com/properties/dynamic-duo/) have announced release years. [Metal Men](https://www.awn.com/animationworld/conversation-john-musker) and the [Milestone feature](https://www.dc.com/blog/2021/10/16/new-milestone-media-details-fresh-from-dc-fan-dome) have no confirmed dates. Announcements do not guarantee release. Upcoming movies do not count toward watched totals.
 

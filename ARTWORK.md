@@ -114,3 +114,8 @@ The [DC logo](https://commons.wikimedia.org/wiki/File:DC_Comics_logo.svg) identi
 - 122 [Teen Titans Go! See Space Jam](https://watch.plex.tv/movie/teen-titans-go-see-space-jam-2021)
 - 124 [Metal Men comic artwork](https://en.wikipedia.org/wiki/File:MetalMen.jpg)
 - 125 [Milestone feature announcement artwork](https://www.syfy.com/syfy-wire/dc-comics-announces-next-phase-milestone-media-blood-syndicate-animated-movie)
+- 126 [DC Showcase: Constantine – The House of Mystery](https://watch.plex.tv/movie/constantine-the-house-of-mystery-2022)
+- 127 [DC Showcase: The Losers](https://dcanimated.com/dcas/the-losers/)
+- 128 [DC Showcase: Adam Strange](https://dcanimated.com/dcas/adam-strange/)
+- 129 [DC Showcase: Blue Beetle](https://dcanimated.com/dcas/blue-beetle/)
+- 130 [DC Showcase: Kamandi: The Last Boy on Earth!](https://dcanimated.com/dcas/kamandi/)

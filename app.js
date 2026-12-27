@@ -103,10 +103,11 @@ function meta(m) {
 
 function card(m) {
   const title = titleOf(m)
+  const image = art(m, library)
   const label = m.upcoming ? t(m.year ? 'Upcoming' : 'Announced') : !library && m.number ? String(m.number).padStart(2, '0') : ''
   return `<article class="card" data-id="${m.id}" style="${library ? '' : `left:${m.x * dx}px; top:${m.y * dy}px`}">
     <button class="cardMain" data-open="${m.id}" title="${title}">
-      ${art(m, library)}
+      ${m.short ? `<span class="shortArt">${image}<span>${t('Short film')}</span></span>` : image}
       ${label ? `<span class="number">${label}</span>` : ''}
       <span class="cardText"><strong class="${title.length > (lang === 'ru' ? 36 : 44) ? 'long' : ''}">${title}</strong>${meta(m)}</span>
     </button>
@@ -115,9 +116,12 @@ function card(m) {
 }
 
 const isWatched = m => watched.has(m.id)
+const filters = [$('status'), $('format'), $('decade')]
+const activeFilters = () => filters.filter(field => field.value).length
 const matches = m => {
   const status = m.upcoming ? 'upcoming' : isWatched(m) ? 'watched' : 'unwatched'
   return (!$('status').value || $('status').value === status)
+    && (!$('format').value || $('format').value === (m.short ? 'short' : 'feature'))
     && (!$('decade').value || Math.floor(m.year / 10) * 10 === +$('decade').value)
 }
 const selected = () => library ? collection : story
@@ -127,6 +131,7 @@ const countText = n => lang === 'ru'
   : `${n} movie${n === 1 ? '' : 's'}`
 const years = list => {
   const values = list.map(m => m.year).filter(Boolean)
+  if (!values.length) return ''
   const first = Math.min(...values), last = Math.max(...values)
   return first === last ? first : `${first} – ${last}`
 }
@@ -139,12 +144,14 @@ function updateProgress() {
   document.querySelector('.ring').style.setProperty('--p', watched.size * 100 / released.length + '%')
   const list = currentMovies()
   const matching = list.filter(matches)
-  const filtered = !!($('status').value || $('decade').value)
-  $('filterButton').classList.toggle('active', filtered)
-  $('filterButton').querySelector('span').textContent = t('Filters') + (filtered ? ' (' + [$('status').value, $('decade').value].filter(Boolean).length + ')' : '')
+  const filtered = activeFilters()
+  $('filterButton').classList.toggle('active', filtered > 0)
+  $('filterButton').querySelector('span').textContent = t('Filters') + (filtered ? ' (' + filtered + ')' : '')
   $('empty').hidden = matching.length > 0
   const total = matching.filter(isWatched).length
-  $('subtitle').innerHTML = [years(list), countText(matching.length), lang === 'ru' ? `просмотрено ${total}` : `${total} watched`].join(' <i></i> ')
+  const range = years(matching)
+  $('subtitle').innerHTML = [range && `<span class="years">${range}</span>`, countText(matching.length),
+    lang === 'ru' ? `просмотрено ${total}` : `${total} watched`].filter(Boolean).join(' <i></i> ')
   $('universes').innerHTML = (library ? [null, ...stories] : stories).map(group => {
     const items = group?.movies ?? movies
     const active = selected() === group
@@ -152,7 +159,7 @@ function updateProgress() {
       ${t(group?.name ?? 'All movies')} <span>${items.filter(isWatched).length} / ${items.filter(m => !m.upcoming).length}</span>${active ? icon('check') : ''}
     </button>`
   }).join('')
-  const next = !library && story.order && list.find(m => !isWatched(m) && !m.upcoming)
+  const next = !library && story.order && matching.find(m => !isWatched(m) && !m.upcoming)
   document.querySelector('.start')?.remove()
   for (const el of document.querySelectorAll('.card')) {
     const m = byId.get(+el.dataset.id)
@@ -160,7 +167,7 @@ function updateProgress() {
     el.classList.toggle('dim', !matches(m))
     el.classList.toggle('watched', isWatched(m))
     el.classList.toggle('next', m === next)
-    if (m === next && matches(m)) {
+    if (m === next) {
       const start = m === list[0]
       el.insertAdjacentHTML('beforeend', `<span class="start${start ? '' : ' following'}">${icon('play')}${t(start ? 'Start here' : 'Up next')}</span>`)
     }
@@ -290,19 +297,27 @@ function locate(m, animate = true) {
 // Route branches between levels so arrows always enter from above.
 function connection({ from, to, label }, color, mini) {
   const a = byId.get(from), b = byId.get(to)
-  const x = a.x * dx + w / 2, y = a.y * dy + h
+  // The Losers bypasses both the Supergirl and Blue Beetle branches on the left.
+  const outside = from === 127
+  const x = a.x * dx + (outside ? w / 4 : w / 2), y = a.y * dy + h
   const direction = Math.sign(b.x - a.x)
-  // Give converging paths separate arrowheads. Two paths enter the finale from the right.
-  const merge = direction && story.links.some(link => link.to === to && link.from !== from)
-  const offset = from === 118 ? 32 : from === 77 ? 82 : 54
+  // Turn late if the destination column is occupied. Use the gap if both columns are occupied.
+  const blocked = column => story.columns[column].slice(a.y + 1, b.y).some(Boolean)
+  const late = direction && blocked(b.x)
+  const detour = late && blocked(a.x)
+  const others = story.links.filter(link => link.to === to && link.from !== from)
+  const sameSide = others.some(link => byId.get(link.from).x === a.x)
+  const merge = direction && others.length
+  const offset = sameSide ? (detour ? 32 : 82) : 54
   const end = b.x * dx + w / 2 - (merge ? direction * offset : 0)
   const ey = b.y * dy - 8
-  const bend = from === 92 ? ey - 26 : y + 34
+  const bend = late ? ey - 26 : y + 34
   let path
-  if (from === 118) {
-    // Stay between the centre and right columns to pass Bloodlines.
-    const gap = x - dx / 2
-    path = `M${x} ${y} v12 q0 22 -22 22 H${gap + 22} q-22 0 -22 22 V${ey - 62} q0 22 -22 22 H${end + 22} q-22 0 -22 22 V${ey}`
+  if (detour) {
+    const gap = outside ? -(dx - w) / 2 : x + direction * dx / 2
+    const r = direction * 22
+    const turn = outside ? -r : r
+    path = `M${x} ${y} v12 q0 22 ${turn} 22 H${gap - turn} q${turn} 0 ${turn} 22 V${ey - 62} q0 22 ${r} 22 H${end - r} q${r} 0 ${r} 22 V${ey}`
   } else if (direction) {
     path = `M${x} ${y} V${bend - 22} q0 22 ${direction * 22} 22 H${end - direction * 22} q${direction * 22} 0 ${direction * 22} 22 V${ey}`
   } else {
@@ -377,7 +392,7 @@ document.addEventListener('pointerdown', e => {
   if (!e.target.closest('.popover, #universe, #filterButton')) closeMenus()
 })
 function clearFilters() {
-  $('status').value = $('decade').value = ''
+  for (const field of filters) field.value = ''
 }
 for (const decade of [1990, 2000, 2010, 2020]) $('decade').add(new Option(decade + 's', decade))
 function applyFilters() {
@@ -385,11 +400,11 @@ function applyFilters() {
   if (library) $('library').scrollTop = 0
   else {
     const first = story.movies.find(matches)
-    if (!$('status').value && !$('decade').value) resetView()
+    if (!activeFilters()) resetView()
     else if (first) locate(first)
   }
 }
-$('status').onchange = $('decade').onchange = applyFilters
+for (const field of filters) field.onchange = applyFilters
 $('sort').onchange = render
 $('clearFilters').onclick = $('empty').querySelector('button').onclick = () => {
   clearFilters()
@@ -436,12 +451,13 @@ function search() {
   const exact = m => normalize(m.title) === query || normalize(ruTitles[m.id]) === query
   const list = movies.filter(m => {
     const key = normalize([m.title, ruTitles[m.id], aliases[m.id], m.year, m.story.name,
-      ru[m.story.name], m.story.alias, m.upcoming ? 'upcoming announced скоро анонс' : ''].join(' '))
+      ru[m.story.name], m.story.alias, m.upcoming ? 'upcoming announced скоро анонс' : '',
+      m.short ? 'shorts short films короткометражка короткометражки короткий метр' : ''].join(' '))
     // A part number such as 2 must not match the year 2012.
     return words.every(word => /^\d$/.test(word) ? key.split(' ').includes(word) : key.includes(word))
   }).sort((a, b) => Number(exact(b)) - Number(exact(a)))
   $('results').innerHTML = list.map(m =>
-    `<button data-jump="${m.id}">${art(m, true)}<span>${titleOf(m)}<small>${m.year ?? t('Date TBA')} · ${t(m.story.name)}</small></span>${isWatched(m) ? icon('check') : ''}</button>`
+    `<button data-jump="${m.id}">${art(m, true)}<span>${titleOf(m)}<small>${m.year ?? t('Date TBA')} · ${collectionLabel(m)}</small></span>${isWatched(m) ? icon('check') : ''}</button>`
   ).join('') || `<p>${t('No matching movies. Try a different title or year.')}</p>`
   $('results').scrollTop = 0
 }
@@ -471,13 +487,20 @@ $('query').onkeydown = e => {
   if (e.key === 'ArrowDown') $('results').querySelector('button')?.focus()
 }
 
+function collectionLabel(m) {
+  return t(m.story.name) + (m.short ? ' · ' + t('Short film') : '')
+}
+
 function details(m) {
   const note = (lang === 'ru' ? ruNotes : viewingNotes)[m.id]
-  const previous = m.story.links.filter(l => l.to === m.id).map(l => l.from)
-  const next = m.story.links.filter(l => l.from === m.id).map(l => l.to)
-  // Apokolips War closes the first timeline and sets up the Tomorrowverse.
-  if (m.id === 80) next.push(81)
-  if (m.id === 81) previous.push(80)
+  const incoming = m.story.links.filter(l => l.to === m.id)
+  const outgoing = m.story.links.filter(l => l.from === m.id)
+  const previous = incoming.filter(l => l.label !== 'Optional shorts').map(l => l.from)
+  const shorts = incoming.filter(l => l.label === 'Optional shorts').map(l => l.from)
+  const next = outgoing.map(l => l.to)
+  // Offer Constantine's epilogue and a direct route to the next feature.
+  if (m.id === 80) next.push(126, 81)
+  if (m.id === 126 || m.id === 81) previous.push(80)
   function links(title, ids) {
     if (!ids.length) return ''
     return `<h3>${t(title)}</h3>` + ids.map(id =>
@@ -487,7 +510,7 @@ function details(m) {
   $('details').innerHTML = `<button data-close aria-label="${t('Close movie details')}">${icon('close')}</button>
     ${art(m)}
     <div class="info">
-      <p class="collection">${t(m.story.name)}</p>
+      <p class="collection">${collectionLabel(m)}</p>
       <h2 id="movieTitle">${titleOf(m)}</h2>
       ${lang === 'ru' ? `<p lang="en" class="original">${m.title}</p>` : ''}
       ${meta(m)}
@@ -497,8 +520,9 @@ function details(m) {
         <button id="showMap" data-jump="${m.id}">${icon('map-icon')}${t('Show on map')}</button>
       </div>
       ${links('Watch before', previous)}
-      ${links('Watch next', next)}
-      ${!previous.length && !next.length ? `<p class="footnote">${t('You can watch this movie on its own.')}</p>` : ''}
+      ${links(outgoing.some(l => l.label === 'Optional shorts') ? 'Related movie' : 'Watch next', next)}
+      ${links('Optional shorts', shorts)}
+      ${!previous.length && !next.length && !shorts.length ? `<p class="footnote">${t('You can watch this movie on its own.')}</p>` : ''}
     </div>`
   updateProgress()
   $('details').showModal()

@@ -20,16 +20,21 @@ const stories = [
   {
     name: 'Tomorrowverse',
     columns: [
-      [null, 85, 86],
-      [81, 84, 90, 95, 99, 100, 101],
-      [null, null, 92],
+      [null, 127, null, null, 92, 129],
+      [126, 81, 84, 90, null, 95, 99, 100, 101],
+      [null, 128, 85, 86, null, 130],
     ],
     paths: [
-      ['Main story', 81, 84, 90, 95, 99, 100, 101],
+      ['Main story', 126, 81, 84, 90, 95, 99, 100, 101],
       ['Batman', 85, 86, 95],
       ['Supergirl', 81, 92, 99],
+      ['Optional shorts', 127, 101],
+      ['Optional shorts', 128, 90],
+      ['Optional shorts', 129, 99],
+      ['Optional shorts', 130, 101],
     ],
-    order: [81, 84, 85, 86, 90, 92, 95, 99, 100, 101],
+    // Suggested viewing order, including optional shorts from other worlds.
+    order: [126, 127, 128, 81, 84, 85, 86, 90, 92, 95, 129, 130, 99, 100, 101],
   },
   {
     name: 'DC Animated Universe',
@@ -109,8 +114,8 @@ const viewingNotes = {
   71: 'This concludes The Death of Superman. Hush picks up with Batman in the same timeline.',
   74: 'The story returns to Gotham. Watch the earlier Batman films for the family history behind Bruce’s choices.',
   77: 'Diana’s origin is a side story. You can watch it independently or before the finale.',
-  80: 'The League, Titans and supernatural branches meet here. Superman: Man of Tomorrow opens the next timeline.',
-  81: 'This starts the Tomorrowverse. You can begin here or watch Apokolips War first for the change of timeline.',
+  80: 'The League, Titans and supernatural branches meet here. Watch The House of Mystery for Constantine’s epilogue, or go straight to Superman: Man of Tomorrow.',
+  81: 'This is the first Tomorrowverse feature. You can start here. The House of Mystery follows Constantine after Apokolips War.',
   85: 'The two Long Halloween films tell one case. You can start the Batman branch here.',
   95: 'This brings Superman, Batman and Wonder Woman together before Crisis on Infinite Earths.',
   99: 'Watch all three parts in order. The trilogy concludes the Tomorrowverse and revisits earlier timelines.',
@@ -118,4 +123,9 @@ const viewingNotes = {
   118: 'This feature cut follows John Constantine on a separate case. Watch Justice League Dark to meet his team.',
   124: 'An animated feature about the robot team was announced in development. Its release is unconfirmed. The image is comic artwork.',
   125: 'DC announced an animated feature about Milestone heroes in Dakota. The final title and release date remain unconfirmed.',
+  126: 'Watch this after Apokolips War. John Constantine faces the consequences of changing the timeline. His story comes back into focus in Crisis on Infinite Earths.',
+  127: 'A World War II squad lands on Dinosaur Island. The Losers return in Crisis on Infinite Earths – Part Three. Start the trilogy with Part One.',
+  128: 'On a mining colony, Adam Strange tries to leave his past behind. Watch this before Green Lantern: Beware My Power for his connection to the planet Rann.',
+  129: 'Meet Ted Kord, the Blue Beetle, and his unlikely partner the Question. This optional adventure introduces them before Crisis on Infinite Earths.',
+  130: 'Kamandi and his friends face a test in a world ruled by animals. Watch this before the Crisis trilogy to meet Kamandi ahead of his role in Part Three.',
 }

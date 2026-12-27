@@ -12,12 +12,12 @@
   <link rel="icon" href="assets/dc.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="assets/vendor/d3.min.js"></script>
-  <script defer src="movies.js"></script>
-  <script defer src="stories.js"></script>
-  <script defer src="ru.js?v=2"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="movies.js?v=5"></script>
+  <script defer src="stories.js?v=5"></script>
+  <script defer src="ru.js?v=5"></script>
+  <script defer src="app.js?v=5"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -66,6 +66,7 @@
           <label>Watch status
             <select id="status"><option value="">All movies</option><option value="unwatched">Unwatched</option><option value="watched">Watched</option><option value="upcoming">Upcoming</option></select>
           </label>
+          <label>Format<select id="format"><option value="">All formats</option><option value="feature">Feature films</option><option value="short">Short films</option></select></label>
           <label>Release decade<select id="decade"><option value="">All years</option></select></label>
           <label id="sortLabel">Sort by<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option></select></label>
           <button id="clearFilters">Reset filters</button>
@@ -101,12 +102,12 @@
     <h3>Choose a story</h3>
     <p>Open the title above the map to switch collections. The library includes every movie. Press / to search.</p>
     <h3>Follow the arrows</h3>
-    <p>Follow the arrows from top to bottom. Choose a branch or use the numbers for release order. You can watch unconnected movies independently.</p>
+    <p>Follow the arrows from top to bottom or use the numbers for the suggested viewing order. You can watch unconnected movies independently.</p>
     <h3>Explore the map</h3>
     <p>Drag to pan. Scroll or pinch to zoom. Use the overview to jump across the map. The arrow keys and + or − also work.</p>
     <h3>Track your progress</h3>
     <p>Select the check on a movie to mark it watched. Select it again to undo. This browser stores your progress on this device. Clearing site data removes it.</p>
-    <p class="footnote">Movie releases since 1990, including announced titles. Upcoming movies do not count toward your total. Updated December 2026.</p>
+    <p class="footnote">The atlas covers animated features since 1990 and selected DC Showcase shorts. It excludes TV series and episodes. Only released films count toward your total. Updated December 2026.</p>
   </dialog>
   <div id="notice" role="status" hidden></div>
   <noscript>Enable JavaScript to explore the atlas.</noscript>

@@ -121,3 +121,8 @@
 | 122 | Teen Titans Go! See Space Jam | [Юные титаны, вперёд! Космический джем](https://www.kinopoisk.ru/film/4476120/) |
 | 124 | Metal Men | [Металлические люди](https://www.kinopoisk.ru/film/462359/) |
 | 125 | Untitled Milestone movie | [Мультфильм о героях Milestone](https://www.dc.com/blog/2021/10/16/new-milestone-media-details-fresh-from-dc-fan-dome) |
+| 126 | DC Showcase: Constantine – The House of Mystery | [Витрина DC: Константин: Дом тайн](https://www.kinozavrik.ru/movie/vitrina-dc-konstantin-dom-tayn) |
+| 127 | DC Showcase: The Losers | [Витрина DC: Лузеры](https://www.kinopoisk.ru/film/4501693/) |
+| 128 | DC Showcase: Adam Strange | [Витрина DC: Адам Стрэндж](https://www.kinopoisk.ru/film/1379461/) |
+| 129 | DC Showcase: Blue Beetle | [Витрина DC: Синий Жук](https://www.kinopoisk.ru/film/4524628/) |
+| 130 | DC Showcase: Kamandi: The Last Boy on Earth! | [Витрина DC: Каманди: Последний мальчик на Земле!](https://www.kinopoisk.ru/film/4450886/) |

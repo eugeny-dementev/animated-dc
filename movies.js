@@ -110,4 +110,9 @@ const movies = [
   [122, 2021, 83, "Teen Titans Go! See Space Jam", 85],
   [124, null, 0, "Metal Men", 22],
   [125, null, 0, "Untitled Milestone movie", 16],
-].map(([id, year, minutes, title, focus = 50]) => ({ id, year, minutes, title, focus, upcoming: !minutes }))
+  [126, 2022, 27, "DC Showcase: Constantine – The House of Mystery", 48, true],
+  [127, 2021, 16, "DC Showcase: The Losers", 40, true],
+  [128, 2020, 16, "DC Showcase: Adam Strange", 34, true],
+  [129, 2021, 16, "DC Showcase: Blue Beetle", 42, true],
+  [130, 2021, 18, "DC Showcase: Kamandi: The Last Boy on Earth!", 43, true],
+].map(([id, year, minutes, title, focus = 50, short = false]) => ({ id, year, minutes, title, focus, short, upcoming: !minutes }))
