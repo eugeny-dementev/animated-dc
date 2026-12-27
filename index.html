@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1118">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DC Atlas">
+  <meta name="description" content="Explore DC animated movies by story, follow connected viewing paths, and track the movies you've watched in this browser.">
+  <title>DC Animated Atlas</title>
+  <link rel="icon" href="assets/dc.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="assets/vendor/d3.min.js"></script>
+  <script defer src="movies.js"></script>
+  <script defer src="stories.js"></script>
+  <script defer src="ru.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="map-icon" viewBox="0 0 24 24"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h1a2 2 0 0 0 2-2V8a2 2 0 0 1 2-2h1m-6 6h1a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.45C12.4 12.1 12 12.6 12 14m0 2.9v.1"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-2 2-1l14 8q2 1 0 2L7 21q-2 1-2-1Z"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="assets/dc.svg" alt="DC" width="44" height="44"><span>Animated Atlas</span></div>
+    <button id="searchButton" aria-label="Search movies"><svg><use href="#magnify"/></svg><span>Search movies...</span><kbd>/</kbd></button>
+    <div id="language" role="group" aria-label="Language">
+      <button lang="en" aria-label="English" title="English">EN</button>
+      <button lang="ru" aria-label="Русский" title="Русский">RU</button>
+    </div>
+  </header>
+  <nav aria-label="View">
+    <button id="mapTab" aria-pressed="true"><svg><use href="#map-icon"/></svg>Story map</button>
+    <button id="libraryTab" aria-pressed="false"><svg><use href="#grid"/></svg>Library</button>
+    <button id="progress" title="View watched movies" aria-label="View watched movies" aria-describedby="count">
+      <span class="ring"><svg><use href="#check"/></svg></span>
+      <strong id="count"></strong><small>Watched</small>
+    </button>
+  </nav>
+  <main>
+    <div class="toolbar">
+      <div class="picker">
+        <h1><button id="universe" aria-expanded="false" aria-controls="universes"><span></span><svg><use href="#down"/></svg></button></h1>
+        <div id="subtitle"></div>
+        <div id="universes" class="popover" hidden></div>
+      </div>
+      <div class="tools">
+        <button id="filterButton" class="surface" aria-label="Filters" aria-expanded="false" aria-controls="filters"><svg><use href="#sliders"/></svg><span>Filters</span></button>
+        <button id="helpButton" class="surface" title="How to use the atlas" aria-label="How to use the atlas"><svg><use href="#question"/></svg></button>
+        <div id="filters" class="popover" hidden>
+          <label>Watch status
+            <select id="status"><option value="">All movies</option><option value="unwatched">Unwatched</option><option value="watched">Watched</option><option value="upcoming">Upcoming</option></select>
+          </label>
+          <label>Release decade<select id="decade"><option value="">All years</option></select></label>
+          <label id="sortLabel">Sort by<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option></select></label>
+          <button id="clearFilters">Reset filters</button>
+        </div>
+      </div>
+    </div>
+    <section id="map" aria-label="Story map">
+      <div id="viewport" tabindex="0" aria-label="Drag to pan. Scroll to zoom. You can also use arrow keys and plus or minus.">
+        <div id="world"></div>
+      </div>
+      <div id="legend"></div>
+      <div class="zoom surface">
+        <button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+        <button id="scale" title="Zoom to 100%"></button>
+        <button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+        <i></i>
+        <button id="fitButton" title="Fit all movies" aria-label="Fit all movies"><svg><use href="#fit"/></svg></button>
+        <button id="reset" title="Return to the start" aria-label="Return to the start"><svg><use href="#target"/></svg></button>
+      </div>
+      <svg id="mini" class="surface" role="img" aria-label="Overview of the story map. Click to navigate."></svg>
+    </section>
+    <section id="library" aria-label="Movie library" hidden></section>
+    <div id="empty" hidden><strong>No matching movies</strong><button class="primary">Reset filters</button></div>
+  </main>
+  <dialog id="searchDialog" aria-label="Search movies">
+    <div class="searchRow"><svg><use href="#magnify"/></svg><input id="query" type="search" aria-label="Search all movies" placeholder="Search all movies..." autocomplete="off"><button data-close aria-label="Close search"><svg><use href="#close"/></svg></button></div>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="movieTitle"></dialog>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button data-close aria-label="Close help"><svg><use href="#close"/></svg></button>
+    <h2 id="helpTitle">How to use the atlas</h2>
+    <h3>Choose a story</h3>
+    <p>Open the title above the map to switch collections. The library includes every movie. Press / to search.</p>
+    <h3>Follow the arrows</h3>
+    <p>Follow the arrows from top to bottom. Choose a branch or use the numbers for release order. You can watch unconnected movies independently.</p>
+    <h3>Explore the map</h3>
+    <p>Drag to pan. Scroll or pinch to zoom. Use the overview to jump across the map. The arrow keys and + or − also work.</p>
+    <h3>Track your progress</h3>
+    <p>Select the check on a movie to mark it watched. Select it again to undo. This browser stores your progress on this device. Clearing site data removes it.</p>
+    <p class="footnote">Movie releases since 1990, including announced titles. Upcoming movies do not count toward your total. Updated December 2026.</p>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Enable JavaScript to explore the atlas.</noscript>
+</body>
+</html>
